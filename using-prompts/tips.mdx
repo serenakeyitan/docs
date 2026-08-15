@@ -1,0 +1,141 @@
+---
+title: "Pro Tips for Getting the Best Slides from Kael"
+sidebarTitle: "Tips & Tricks"
+description: "Six actionable tips and common pitfalls to avoid so your Kael and NotebookLM slide decks are consistently polished, on-brand, and presentation-ready."
+---
+
+Getting great slides from a Kael prompt is less about tweaking the prompt and more about feeding it the right inputs and using it with clear intent. The tips below are distilled from the designers, researchers, and founders who contributed these prompts. Each one addresses a specific lever you can pull to improve your output.
+
+<Tip>
+  Read through all six tips before your first generation. The most common mistake is pairing a strong prompt with weak source material — tip one covers exactly that.
+</Tip>
+
+---
+
+## Tips
+
+<Accordion title="1 — Pair the prompt with strong, structured source material">
+  A Kael prompt is a visual rulebook, not a content generator. The AI applies the design spec to whatever you give it, so the quality of your slides is directly proportional to the quality of your source material.
+
+  **What "strong source material" looks like:**
+  - A research summary with a clear thesis and supporting data points
+  - Meeting notes with named sections and action items
+  - A product brief that separates features from benefits
+  - A structured argument with a setup, conflict, and resolution
+
+  **What to avoid:**
+  - Pasting raw, unedited transcripts with filler words and repetition
+  - Providing a single vague sentence like "make slides about AI"
+  - Uploading a disorganized brain dump without any logical flow
+
+  <Tip>
+    Spend five minutes cleaning and outlining your source content before generating. Even a rough bullet-point outline gives the AI a skeleton to dress in the prompt's visual style.
+  </Tip>
+</Accordion>
+
+<Accordion title="2 — Use one prompt at a time">
+  Every prompt in this library defines a complete, self-consistent visual system. When you combine two full prompts in a single request — for example, pasting Modern Newspaper and Sports & High-Energy together — the AI receives conflicting instructions about colors, typography, and layout logic, and the output becomes inconsistent.
+
+  **The right approach:** Choose one prompt as your primary style. If there is a single rule from another prompt you want to incorporate, copy just that rule (not the whole prompt) and add it as a custom override at the bottom of your chosen prompt.
+
+  ```text
+  # Custom Override
+  In addition to the rules above, apply diagonal-cut shapes for page number indicators
+  (from Sports / Athletic / Energy style).
+  ```
+
+  <Warning>
+    Mixing two complete, competing prompts is the single most reliable way to get incoherent output. The more style rules conflict, the worse the result. Keep it to one master prompt plus targeted overrides.
+  </Warning>
+</Accordion>
+
+<Accordion title="3 — Iterate with slight variations, not complete rewrites">
+  If your first generation is 80% of what you want, do not start over with a different prompt. Instead, make one small adjustment at a time and regenerate.
+
+  Effective iteration patterns:
+  - Change a single hex color and regenerate to see how it shifts the mood
+  - Add one sentence of tone guidance ("More restrained — less editorial aggression") and compare the output
+  - Adjust the layout rule for a specific slide type while keeping everything else constant
+
+  This incremental approach helps you understand which part of the prompt is producing which visual behavior, making you faster at customization over time.
+
+  <Tip>
+    Keep a changelog in a plain text file as you iterate. Noting what you changed and what effect it had turns each session into a learning asset you can reuse on future decks.
+  </Tip>
+</Accordion>
+
+<Accordion title="4 — Combine layout rules from two prompts intentionally">
+  While you should never paste two full prompts together, thoughtfully borrowing a **layout rule** from a second prompt is a legitimate and powerful technique.
+
+  For example, the **Sharp-edged Minimalism** prompt has an excellent vertical timeline layout rule. If you are using the **Professional / Premium** prompt but need a timeline slide, you can append just that layout description:
+
+  ```text
+  # Additional Layout: Vertical Timeline (from Sharp-edged Minimalism)
+  Use a single thin vertical line with text branching left and right.
+  Large years on the left, descriptions on the right.
+  Strong contrast in font sizes. Clean chronological order.
+  Apply the existing color palette from this prompt (white background, #8D59E9 accent).
+  ```
+
+  The key discipline: copy the **layout description only**, not the color palette or global typography rules from the source prompt. Always resolve conflicts by explicitly telling the AI which prompt's colors and fonts to use.
+</Accordion>
+
+<Accordion title="5 — Specify your target language explicitly">
+  Every prompt in this library includes an instruction that tells the AI to generate slide copy in the language you use in your request. In practice, this works well — but it can misfire when your request contains mixed languages or when your source material is in a different language than your instruction.
+
+  Always add an explicit language declaration at the top of your prompt:
+
+  ```text
+  # Language
+  Generate all slide text in English (United States).
+  The design specification below is a layout and style reference only;
+  do not translate it or treat its language as the output language.
+  ```
+
+  Supported languages depend on the platform you are using (Kael.im or NotebookLM), but both support all major world languages.
+
+  <Note>
+    If you are generating slides for a multilingual audience, specify the primary language and add a note about which elements (if any) should remain in English — for example, technical terms or brand names.
+  </Note>
+</Accordion>
+
+<Accordion title="6 — Use the citation checker skill for academic and research slides">
+  If you are generating slides from academic papers, research summaries, or any content where citation accuracy matters, pair your Kael prompt with the [citation checker skill](https://github.com/serenakeyitan/citation-check-skill).
+
+  The citation checker skill is a separate workflow that scans your generated slides for hallucinated or missing citations — a known failure mode when AI summarizes research content. It flags any reference that does not match your source material, so you can correct it before presenting.
+
+  **When to use it:**
+  - Academic conference presentations
+  - Research briefings for leadership or clients
+  - Grant proposal decks that cite literature
+  - Any context where a fabricated citation would damage your credibility
+
+  <Tip>
+    Run the citation checker after every generation, not just before your final presentation. Catching fabrications early means fewer corrections when the stakes are higher.
+  </Tip>
+</Accordion>
+
+---
+
+## Common Pitfalls
+
+<Warning>
+  **Vague source material produces vague slides.** The most beautifully crafted prompt cannot rescue content that lacks structure or substance. If the AI fills slides with generic filler text, the problem is almost always the source content, not the prompt.
+</Warning>
+
+<Warning>
+  **Mixing too many conflicting style rules leads to visual incoherence.** Each prompt is a complete, balanced system. Grafting rules from multiple prompts without resolving contradictions — especially around color and typography — produces slides that look like they belong to three different decks. Use one master prompt and add targeted overrides only.
+</Warning>
+
+---
+
+## Quick Reference
+
+| Situation | Recommended action |
+|---|---|
+| Output feels generic despite a strong prompt | Improve and structure your source material first |
+| Colors clash across slides | Verify you have only one color palette defined in the prompt |
+| Slides are generated in the wrong language | Add an explicit `# Language` declaration at the top of the prompt |
+| One slide type looks off, rest looks great | Add a targeted layout override for just that slide type |
+| Academic slides have suspect citations | Run the [citation checker skill](https://github.com/serenakeyitan/citation-check-skill) |
+| Two prompts you like, can't choose | Start with the one whose color palette matches your brand, borrow layout rules from the other |

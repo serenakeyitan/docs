@@ -1,0 +1,175 @@
+---
+title: "Customize Kael Prompts for Your Brand and Audience"
+sidebarTitle: "Customization"
+description: "Learn how to swap color palettes, change fonts, adjust tone, and set your output language so every generated deck feels like it belongs to your brand."
+---
+
+Every prompt in the Kael library is a plain-text design specification. Because it is just text, you can modify any part of it before you paste it into Kael.im or NotebookLM — no special tools required. This page walks you through the most common customizations: changing colors, swapping fonts, adjusting tone, and specifying your output language.
+
+## Customization Walkthrough
+
+<Steps>
+  <Step title="Choose your base prompt">
+    Pick the prompt that most closely matches the visual energy you want. It is faster to refine an existing prompt than to write one from scratch. Open the prompt in a plain-text editor so you can see and edit the full spec.
+  </Step>
+
+  <Step title="Swap the color palette">
+    Look for the **Color Palette** section of the prompt. Most prompts list colors as hex values (e.g., `#FFCC00`, `#FF3333`). Replace those values with your brand's hex codes.
+
+    For example, if your brand uses deep teal (`#006D6D`) as a primary accent instead of electric yellow, find every instance of the accent hex and replace it. A simple find-and-replace in any text editor works perfectly.
+
+    <Note>
+      Change **one** role at a time: background, text, and accent are separate slots. Avoid swapping a dark text color onto a dark background — always verify your new palette maintains contrast.
+    </Note>
+  </Step>
+
+  <Step title="Specify your fonts">
+    Find the **Typography** section and replace the font names. Prompts reference fonts like `Impact`, `Helvetica Now`, `Didot`, or `Inter`. Substitute any typeface your brand uses or that is available in the platform.
+
+    If your brand uses a specific pairing — say, `Playfair Display` for headings and `DM Sans` for body — write it in explicitly:
+
+    ```text
+    Typography:
+      Headings: "Playfair Display Bold — treat as a visual anchor at ultra-large size"
+      Body: "DM Sans Regular — small size with generous line height"
+    ```
+  </Step>
+
+  <Step title="Adjust the tone">
+    Each prompt has a **Tone** field or an implicit tone embedded in its copy rules. You can change the register to suit your audience:
+
+    - **More formal:** Replace phrases like "punch the eyes" or "stab the brain" with "command attention" and "clarify the argument." Add: `Tone: "Professional, authoritative, precise."`
+    - **More playful:** Lean into the pop-culture references already in the prompt, or add: `Tone: "Warm, approachable, energetic — avoid corporate stiffness."`
+    - **Regional/cultural:** Add cultural context cues, such as referencing local design traditions or media formats your audience recognizes.
+  </Step>
+
+  <Step title="Set your output language">
+    Every Kael prompt contains a line similar to:
+
+    > *"The language should be what users said in the prompt."*
+
+    This instruction tells the AI to generate slide copy in whatever language you use when you write your request. To be explicit and reliable, add a language declaration at the top of your prompt:
+
+    ```text
+    Language: Generate all slide text in Brazilian Portuguese.
+    ```
+
+    Then write the rest of your content request in that language. See the [Language Adaptation](#language-adaptation) section below for more detail.
+  </Step>
+</Steps>
+
+---
+
+## Before/After: Color Palette Swap on Modern Newspaper
+
+The **Modern Newspaper** prompt ships with a high-contrast yellow-and-red accent palette. The example below shows how to replace that palette with a calmer brand palette using deep teal and soft coral.
+
+<CodeGroup>
+
+```text Before — original Modern Newspaper palette
+[Overall Design Definition for All Slides]
+2.  **Color Palette**:
+    * Background Color: White (#FFFFFF) or Cool Gray (#F5F5F5)
+    * Text Color: Sumi (Jet Black) (#111111)
+    * Accent Color: Electric Yellow (#FFCC00) or Alert Red (#FF3333)
+```
+
+```text After — swapped to brand palette (teal + coral)
+[Overall Design Definition for All Slides]
+2.  **Color Palette**:
+    * Background Color: White (#FFFFFF) or Warm Off-White (#FAF8F5)
+    * Text Color: Near Black (#1A1A1A)
+    * Accent Color: Deep Teal (#006D6D) or Soft Coral (#E8735A)
+```
+
+</CodeGroup>
+
+The rest of the prompt stays exactly the same. The AI will now generate slides using your brand colors while preserving all the layout rules, typography hierarchy, and "1 slide = 1 message" discipline that makes Modern Newspaper effective.
+
+<Tip>
+  After a color swap, describe the mood of your new palette in one sentence and add it after the hex codes. For example: `"Deep Teal and Soft Coral — calm confidence with a human warmth."` This gives the AI additional context to select complementary photographic or illustrative elements.
+</Tip>
+
+---
+
+## Language Adaptation
+
+All prompts in this library are written in English as a design specification, but the **slide output language** is separate from the prompt language. The phrase embedded in each prompt —
+
+> *"the language should be what users said in the prompt"*
+
+— means the AI reads your request, detects the language you are using, and writes the slide copy in that language automatically. In practice this works well, but it can be ambiguous when your request mixes languages.
+
+For reliable, consistent results, add an explicit declaration:
+
+```text
+# Language Instruction
+Generate all slide text — titles, body copy, captions, and labels — in Simplified Chinese.
+The design specification above is for layout reference only; do not translate it literally.
+```
+
+Place this block near the top of your prompt, before the design rules. The AI treats it as a hard constraint rather than a soft hint.
+
+<Warning>
+  If you omit an explicit language instruction and your source content is in a different language than your request, the AI may mix languages across slides. Always be explicit when your audience expects a single language throughout the deck.
+</Warning>
+
+---
+
+## Font Customization Reference
+
+Different prompt categories have different default typography approaches. Here is a quick reference for what each category uses and what you might substitute:
+
+<Accordion title="Editorial & Business — default fonts and alternatives">
+  **Defaults:** Impact / Hiragino W8 (headlines), ultra-thin sans-serif (body gaps), Helvetica Now or Inter (navigation labels).
+
+  **Good substitutes:**
+  - Headlines: `Anton`, `Barlow Condensed Black`, `Oswald ExtraBold`
+  - Body: `IBM Plex Sans`, `Roboto`, `Source Sans Pro`
+  - If you need a Japanese-friendly pairing, specify `Noto Sans JP` for body and keep `Impact` for headline punch.
+</Accordion>
+
+<Accordion title="Pop & Youth — default fonts and alternatives">
+  **Defaults:** Bold gothic sans-serif, Impact for emphasis, hand-drawn or outline text styles.
+
+  **Good substitutes:**
+  - Headlines: `Fredoka One`, `Lilita One`, `Righteous`
+  - Body: `Nunito`, `Poppins`, `M PLUS Rounded 1c`
+  - For a street-culture feel, try `Space Grotesk Bold` paired with `DM Mono` for captions.
+</Accordion>
+
+<Accordion title="Typography-driven — default fonts and alternatives">
+  **Defaults:** Mincho serif (e.g., Hiragino Mincho), handwritten accents, dramatic size contrast.
+
+  **Good substitutes:**
+  - Serif headline: `Playfair Display`, `Cormorant Garamond`, `Libre Baskerville`
+  - Handwritten accent: `Caveat`, `Kalam`, `Patrick Hand`
+  - Keep the extreme size ratio (10:1 headline-to-body) regardless of which fonts you choose.
+</Accordion>
+
+<Accordion title="Artistic & Avant-Garde — default fonts and alternatives">
+  **Defaults:** Mixed serif/sans (Didot + Helvetica), typewriter numbers (Courier New), neon yellow geometry.
+
+  **Good substitutes:**
+  - Serif: `DM Serif Display`, `Bodoni Moda`, `Abril Fatface`
+  - Sans companion: `Helvetica`, `Aktiv Grotesk`, `Neue Haas Grotesk`
+  - Typewriter accents: `Courier Prime`, `Special Elite`
+</Accordion>
+
+<Accordion title="Professional / Premium — default fonts and alternatives">
+  **Defaults:** Helvetica Now Display Bold (headlines), thin gray gothic (body), white text on black or colored fields.
+
+  **Good substitutes:**
+  - Headlines: `Inter Black`, `Plus Jakarta Sans ExtraBold`, `Manrope ExtraBold`
+  - Body: `Inter Regular`, `Lato`, `Work Sans`
+  - For an Apple-adjacent premium feel, stay with geometric sans-serifs and avoid decorative fonts entirely.
+</Accordion>
+
+<Accordion title="Sports & High-Energy — default fonts and alternatives">
+  **Defaults:** Impact, Din Condensed, extra-bold italic gothic, stencil-style number type.
+
+  **Good substitutes:**
+  - Headlines: `Barlow Condensed ExtraBold Italic`, `Bebas Neue`, `Dharma Gothic E ExtraBold`
+  - Numbers: `Stardos Stencil`, `Big Shoulders Display`
+  - Keep the italic slant — it is central to the kinetic feel of this category.
+</Accordion>

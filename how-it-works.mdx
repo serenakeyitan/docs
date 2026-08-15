@@ -1,0 +1,106 @@
+---
+title: "How Kael Turns Prompts Into Design-Forward Slides"
+sidebarTitle: "How It Works"
+description: "Understand the mechanics behind prompt-driven slide generation — from anatomy of a design spec to how the AI adapts your content and language to any visual style."
+---
+
+When you paste a prompt from this library into Kael, something more structured than a chat conversation is happening. The AI is not improvising a design — it is executing a precise creative brief you handed it. Understanding this process helps you get better outputs, customize prompts with confidence, and troubleshoot results that do not quite match your expectations.
+
+## Prompt-driven generation at a glance
+
+Kael and NotebookLM are AI systems that generate HTML-based slide presentations from text. When you supply both a source document and a design prompt, the AI performs two tasks simultaneously: it extracts the key ideas from your source material, and it renders those ideas inside the visual framework defined by the prompt. The prompt is the design layer; your content is the substance. Neither works as well alone.
+
+This is why a vague instruction like "make it look professional" produces generic results, while a detailed prompt with explicit color codes, typography ratios, and layout rules produces something that looks like it was made by a deliberate art director. The AI is only as opinionated as the instructions you give it.
+
+<AccordionGroup>
+  <Accordion title="What is a slide prompt?">
+    A slide prompt is a design specification written in plain text — or structured YAML — that instructs the AI on every visual dimension of your presentation. It is not a content prompt asking "what should I say?" It is a *style prompt* answering "how should this look?"
+
+    A well-formed slide prompt typically encodes:
+
+    - **Global design settings** — the overarching tone (e.g., "professional, architectural, sharp-edged minimalism") and any hard rules about what to avoid
+    - **Color palette** — exact hex codes for background, primary text, and accent colors, so the AI does not guess
+    - **Typography rules** — which font families to use for headings versus body text, the size ratio between large and small text (the "jump ratio"), and whether text is treated as a graphic element
+    - **Layout variations** — a catalog of named slide types (e.g., "VS Layout," "Full-Screen Graphic," "Speed Meter") that the AI cycles through to create visual variety across a deck
+    - **Prohibited patterns** — explicit instructions like "no Markdown symbols," "no gradients," or "no centered alignment" that prevent the AI from falling back on defaults
+
+    The more precisely these dimensions are specified, the more consistently the AI executes the vision across every slide in your deck.
+  </Accordion>
+
+  <Accordion title="How does the AI use the prompt?">
+    When you submit your source material alongside a prompt, Kael's underlying model processes both inputs in the same context window. It treats the prompt as a set of inviolable design constraints and your content as the variable that fills those constraints.
+
+    Here is what happens at each stage:
+
+    1. **Content extraction** — The AI reads your source material and identifies the key messages, data points, and structural narrative it should communicate.
+    2. **Layout selection** — Based on the content type (e.g., a comparison, a process, a thesis statement), the AI selects the most appropriate layout variant from the prompt's catalog.
+    3. **Style application** — It renders the content using the specified colors, typefaces, and compositional rules — placing headlines at the prescribed scale, applying accent colors to keywords, and honoring negative-space requirements.
+    4. **Language output** — Text is written in the target language, while the visual identity (font weights, color contrasts, layout logic) remains consistent regardless of language.
+
+    The result is a deck where every slide looks like it belongs to the same intentional system — not a collection of independently styled pages.
+
+    <Tip>
+      For the most consistent outputs, do not modify the structural parts of a prompt (color codes, layout names, prohibited patterns) unless you understand what they are controlling. Safe places to customize are the tone description and the cover slide copy instructions.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Does it work in my language?">
+    Yes. Every prompt in this library is designed to be language-agnostic. The visual identity — colors, layout, typography scale — applies universally. The text content is generated in whatever language you request.
+
+    Most prompts include an explicit instruction along the lines of *"the language should be what the user specified in the prompt."* This means the AI defaults to your source material's language, but you can override it at any time.
+
+    To set your output language explicitly, add a short instruction at the end of your source content or at the top of your prompt:
+
+    ```text
+    Output all slide text in English.
+    ```
+
+    ```text
+    请用中文生成所有幻灯片文字。
+    ```
+
+    ```text
+    スライドのテキストはすべて日本語で出力してください。
+    ```
+
+    The typography rules in some prompts reference specific font families (e.g., Hiragino for Japanese, Impact for English headlines). Kael selects the closest available equivalent when a named font is not available, so cross-language rendering stays visually consistent.
+
+    <Info>
+      If you are presenting bilingual content — for example, an English main title with a secondary-language subtitle — several prompts in the library explicitly support this mixed-language typography. Look for prompts that reference "English large, [target language] small" in their typography section.
+    </Info>
+  </Accordion>
+</AccordionGroup>
+
+## Why detailed prompts produce better outputs
+
+The AI does not have aesthetic taste — it has pattern-matching capabilities. A vague prompt gives it a wide solution space, and it fills that space with statistically common patterns, which often means safe, forgettable slides. A detailed prompt narrows the solution space to a specific creative territory, which forces the AI to execute within constraints that were deliberately chosen for visual impact.
+
+Consider the difference between these two inputs:
+
+```text
+Make a clean, modern slide deck.
+```
+
+```text
+Background: #E9E9E9. Text: #000000. Accent: #000000.
+Headings: Helvetica Now, bold, decoratively positioned.
+Navigation: '01. INTRODUCTION' top-left on every slide.
+Whitespace: Leave large intentional voids. No centered layouts.
+```
+
+The first prompt produces something generic. The second produces the Sharp-Edged Minimalism style — architectural, precise, and immediately recognizable as intentional design.
+
+This is the core value of this prompt library: the creative work of specifying those constraints has already been done by real designers. You inherit the output of their refinement process, applied to your content.
+
+## Customizing a prompt
+
+Once you are comfortable with how prompts work, you can begin adapting them. Safe modifications include:
+
+- Changing accent colors to match your brand
+- Adjusting the tone description to shift the mood
+- Adding a specific layout type to the catalog
+- Appending a language instruction
+
+Modifications that require more care include changing the typography jump ratio, removing layout constraints, or combining elements from two different prompts — these can produce inconsistent or visually conflicting results if not done thoughtfully.
+
+For a deeper dive into the available styles, browse the [Prompt Library](/prompts/modern-newspaper) or return to the [Quickstart](/quickstart) to try your first generation.

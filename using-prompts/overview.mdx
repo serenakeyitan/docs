@@ -1,0 +1,81 @@
+---
+title: "Browse and Use the Kael Prompt Library"
+sidebarTitle: "Overview"
+description: "Explore six curated visual style categories, pick the prompt that fits your content, and paste it directly into Kael.im or NotebookLM to generate polished slides."
+---
+
+The Kael prompt library is a curated collection of field-tested slide design templates sourced from designers, researchers, and founders who build fast. Each prompt encodes a complete visual specification — color palettes, typography rules, layout logic, and tone — so that when you paste it into Kael.im or NotebookLM, the AI generates a presentation that looks intentional rather than generic. You don't need any design experience: the prompt does the art directing for you.
+
+## How the Library Is Organized
+
+Every prompt belongs to one of six style categories. Browse them to find the aesthetic that best matches your content and audience, then grab the prompt text from the corresponding page.
+
+<CardGroup cols={2}>
+  <Card title="Editorial & Business" icon="newspaper">
+    Clean, high-contrast layouts inspired by Swiss typography and smartphone-era business media. Ideal for reports, pitches, and research decks that need to feel credible and sharp.
+  </Card>
+  <Card title="Pop & Youth" icon="bolt">
+    Energetic, street-influenced styles — manga panels, magazine spreads, pink street art, and neo-retro pixel grids. Great for audiences who respond to cultural references and visual surprise.
+  </Card>
+  <Card title="Typography-driven" icon="text-size">
+    Designs where type is the hero: Mincho serifs mixed with handwritten accents, oversized headlines, and extreme jump ratios between heading and body text. Best when the words themselves carry the impact.
+  </Card>
+  <Card title="Artistic & Avant-Garde" icon="palette">
+    Experimental and concept-forward — deformed flat illustration, royal blue watercolor washes, sculpture-meets-vaporwave collage, and neon constructivist diagrams. Use these when you want slides that feel like an art piece.
+  </Card>
+  <Card title="Professional / Premium" icon="star">
+    Studio-lit Apple-device mockups, anti-gravity minimal layouts, and ultra-clean product aesthetics. Perfect for SaaS launches, investor decks, and any context where polish signals credibility.
+  </Card>
+  <Card title="Sports & High-Energy" icon="trophy">
+    Bold italic type, diagonal shapes, asphalt-black backgrounds, and bolt-lime accents. Built for athletic brands, competitive analysis decks, or any content that needs to feel fast and powerful.
+  </Card>
+</CardGroup>
+
+## Choosing the Right Prompt
+
+Before copying a prompt, ask yourself three questions:
+
+1. **Who is your audience?** A venture-capital audience expects a different visual register than a youth-culture community or an academic seminar.
+2. **What mood does your content carry?** Data-heavy research lands better in Editorial & Business or Professional/Premium styles; a product story with cultural edge fits Pop & Youth.
+3. **What platform are you presenting on?** Some prompts are optimized for landscape (16:9) screen presentations; others are explicitly formatted for mobile-first or 4:3 layouts.
+
+<Tip>
+  When in doubt, start with **Modern Newspaper** (Editorial & Business). It is the most versatile prompt in the library and produces clean, readable slides for almost any subject matter.
+</Tip>
+
+## How to Use a Prompt
+
+<Steps>
+  <Step title="Find your prompt">
+    Navigate to the style category page and locate the prompt you want. Each prompt is displayed in a fenced code block.
+  </Step>
+  <Step title="Copy the full prompt text">
+    Select all the text inside the code block — including any YAML front matter, numbered rules, or design spec headers — and copy it to your clipboard. The entire block is the instruction set; partial copies produce inconsistent results.
+  </Step>
+  <Step title="Open Kael.im or NotebookLM">
+    In **Kael.im**, paste the prompt into the custom instruction or style field before generating your deck. In **NotebookLM**, paste the prompt at the beginning of your slide-generation request, followed by your source content or topic.
+  </Step>
+  <Step title="Add your source material">
+    After the prompt, provide your actual content: a research summary, meeting notes, product brief, or any text you want turned into slides. The AI uses the prompt as the visual rulebook and your content as the raw material.
+  </Step>
+  <Step title="Generate and review">
+    Submit the request. The AI will produce slides that match the visual specification encoded in the prompt — layout, colors, typography hierarchy, and tone — applied to your specific content.
+  </Step>
+</Steps>
+
+## What the AI Generates
+
+When you use a Kael prompt, the AI interprets the design specification and applies it consistently across every slide in your deck. You can expect:
+
+- **Color fidelity** — The exact hex values specified in the prompt (background, text, and accent colors) are applied throughout.
+- **Typography hierarchy** — Headline-to-body size ratios, font weight choices, and text-as-graphic treatments are respected.
+- **Layout logic** — Rules like asymmetrical placement, grid alignment, negative-space usage, and "1 slide = 1 message" are followed.
+- **Tone matching** — Prompts that specify an editorial, playful, or avant-garde tone will shape both the visual style and the way copy is written on each slide.
+
+<Note>
+  Output quality depends on the richness of your source material. Well-structured notes, clear arguments, and concrete data points give the AI more to work with. See [Tips & Tricks](/using-prompts/tips) for advice on pairing prompts with strong source content.
+</Note>
+
+## Language Behavior
+
+Every prompt in this library includes an instruction that tells the AI to use **the language the user specifies in their request**. This means the slides will be generated in whatever language you write your prompt request in — English, Japanese, Chinese, Spanish, or any other language NotebookLM or Kael.im supports. You do not need to translate the design prompt itself; just write your content request in your preferred language. See [Customization](/using-prompts/customization) for details on explicitly setting a language.

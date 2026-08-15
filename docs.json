@@ -1,72 +1,88 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Kael",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    "primary": "#040404",
+    "light": "#04c4fc"
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/897569f0-54f1-4971-9b45-f93bd7e58e87.svg",
+    "dark": "https://media.brand.dev/897569f0-54f1-4971-9b45-f93bd7e58e87.svg"
   },
+  "favicon": "https://media.brand.dev/f4efda57-b21e-46eb-bc91-2c398b1df0d9.svg",
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/serenakeyitan/awesome-notebookLM-prompts"
     }
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "Using Prompts",
+            "pages": [
+              "using-prompts/overview",
+              "using-prompts/customization",
+              "using-prompts/tips"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Prompt Library",
+        "groups": [
+          {
+            "group": "Editorial & Business",
+            "pages": [
+              "prompts/modern-newspaper",
+              "prompts/sharp-edged-minimalism",
+              "prompts/yellow-black-editorial",
+              "prompts/black-orange-creative",
+              "prompts/seminar-minimal"
+            ]
+          },
+          {
+            "group": "Pop & Youth",
+            "pages": [
+              "prompts/manga-style",
+              "prompts/magazine-style",
+              "prompts/pink-street-style",
+              "prompts/digital-neo-pop"
+            ]
+          },
+          {
+            "group": "Artistic & Avant-Garde",
+            "pages": [
+              "prompts/deformed-flat-persona",
+              "prompts/royal-blue-red-watercolor",
+              "prompts/classic-pop-sculpture",
+              "prompts/tech-art-neon",
+              "prompts/neo-retro-dev-deck",
+              "prompts/anti-gravity-artifact"
+            ]
+          },
+          {
+            "group": "Premium & High-Energy",
+            "pages": [
+              "prompts/studio-mockup-premium",
+              "prompts/sports-athletic-energy",
+              "prompts/mincho-handwritten"
+            ]
+          }
+        ]
+      }
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

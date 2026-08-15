@@ -1,0 +1,115 @@
+---
+title: "Sharp-Edged Minimalism: Architectural Portfolio Slides"
+sidebarTitle: "Sharp Minimalism"
+description: "Create refined, grid-based presentation slides with generous whitespace, strict typographic hierarchy, and 18 layout variations from dark-mode diagrams to formula flows."
+---
+
+Sharp-Edged Minimalism produces slides that feel like they were drawn by an architect: every element earns its place, negative space is treated as a design asset, and the result communicates seriousness without rigidity. This style works especially well for designers building portfolio decks, researchers presenting structured data, and founders who want their materials to signal taste and precision. The style ships with eighteen named layout variations — from bubble charts to dark-mode constellation diagrams — so a single prompt can power an entire multi-chapter deck.
+
+## Style Overview
+
+- **Color palette**: Light gray (`#E9E9E9`) or white (`#FFFFFF`) base; jet black (`#000000`) or dark gray (`#333333`) text; black used as the sole accent for bold lines and emphasis; dark mode (black background) reserved for high-emphasis slides
+- **Typography**: English sans-serif headings (Helvetica Now, Inter) in bold, decorative positions; body text in a Gothic typeface at small size with generous letter spacing and line height
+- **Navigation**: Every slide carries a small section number and title (e.g., `01. INTRODUCTION`) in the top-left or top-right corner
+- **Layout logic**: Strict grid system, intentional large empty areas for a sense of luxury, and a catalog of 18 named layout types covering everything from photo-split compositions to mathematical formula diagrams
+- **Dark mode**: Used selectively for slides requiring emphasis — black background with thin white lines, constellation-like network diagrams, and cinematic centered layouts
+
+## The Prompt
+
+```text
+# presentation_design_spec_minimal_jp.yaml
+# Style: Refined Minimal Portfolio
+# Characteristics: Top-left navigation, aesthetics of whitespace, grid-based layout
+
+Global Design Settings:
+  Tone: "Professional, architectural, sharp-edged minimalism"
+  Color Palette:
+    Base: "#E9E9E9 (light gray) or #FFFFFF (white)"
+    Text: "#000000 (jet black) or #333333 (dark gray)"
+    Accent: "#000000 (black) – used for bold lines and emphasized text"
+    Special: "Dark mode (black background) – used for slides that need emphasis"
+  Typography:
+    Headings: "English sans-serif (e.g., Helvetica Now, Inter). Bold and decoratively positioned."
+    Body: "(the language what users requested in the prompt) Gothic typeface. Small size with generous letter spacing and line height." But the language should be what users said in the prompt.
+  Common Layout Rules:
+    Navigation: "Place a small section number and title such as '01. INTRODUCTION' in the top-left (or top-right) of every slide."
+    Grid: "Use a strict grid system to align elements."
+    Whitespace: "Intentionally leave large areas empty (negative space) to create a sense of luxury."
+
+Layout Variations (Catalog):
+  - Type: "Title Typography"
+    Design: "Scattered layout. Randomly place award badges or keywords like stamps. The central title is small, bold, and restrained."
+
+  - Type: "Text + Data Emphasis"
+    Design: "Asymmetrical split. Narrative text on the left, oversized numbers (black) on the right. Include thin divider lines."
+
+  - Type: "Card Grid"
+    Design: "Tightly spaced grid. Arrange high-quality images with a web-like interaction feel, such as text appearing on mouse-over."
+
+  - Type: "Full-Screen Graphic"
+    Design: "Office interior photography occupying the full screen (or more than half). Concrete textures, desks lined with Macs. Reduce saturation for a cool tone. Add a very small caption in the bottom-left."
+
+  - Type: "Photo + List Split"
+    Design: "50:50 split. Left: architectural or abstract photography. Right: data list (bold headings + light-weight descriptions). Used for company info. Bold item names, thin body text. Generous spacing; avoid overcrowding." But the language should be what users said in the prompt. 
+
+  - Type: "Minimal Map"
+    Design: "Silhouette-style map. Light gray background with a white map. Use ultra-thin callout lines to indicate locations."
+
+  - Type: "Vertical Timeline"
+    Design: "Vertical axis. A single thin line with text branching left and right. Clean chronological order."
+
+  - Type: "Bubble Chart / Venn Diagram"
+    Design: "Wireframe style. Black background with thin white line art. Semi-transparent overlapping circles."
+
+  - Type: "Dialogue (Chat Style)"
+    Design: "Minimal conversational format. Not comic speech bubbles, but simple text blocks with bold speaker names."
+
+  - Type: "Chronological List"
+    Design: "Rhythmic list. Large years (e.g., 2024) on the left, descriptions on the right. Strong contrast in font sizes."
+
+  - Type: "Dark Mode Diagram"
+    Design: "Intellectual tech aesthetic. Black background with thin white lines connecting nodes. Constellation- or network-like appearance. Circles connected by fine lines or geometric patterns, expressing a fusion of technology and creativity."
+
+  - Type: "3-Step Columns"
+    Design: "Typography-driven columns. Large numbers (01, 02, 03) act as pillars. No icons; rely on typographic contrast."
+
+  - Type: "Logo Grid"
+    Design: "Monochrome grid. Convert all logos to black or gray and align them in a strict grid."
+
+  - Type: "Two Columns (Problem vs Solution)"
+    Design: "Sharp contrast. A thick black vertical line separates 'Problem' and 'Solution'. Text aligned in block form."
+
+  - Type: "Centered Layout (Dark Mode)"
+    Design: "Cinematic. A small video thumbnail or key visual centered on a black background. Add an emotional English tagline."
+
+  - Type: "Formula / Flow Diagram"
+    Design: "Mathematical style. Expressions like 'A × B = C' rendered in large serif type. Minimal arrows."
+
+  - Type: "Arrow Steps"
+    Design: "Linear process. Place text inside large arrows. High contrast (black arrows with white text)."
+
+  - Type: "Chart"
+    Design: "Precision data. Graphs with thin lines ending in small black dots. Scientific instrument-like appearance."
+```
+
+## Usage Tips
+
+<Tip>
+Reference specific layout types by name in your prompt input — for example, "use the Dark Mode Diagram layout for the architecture slide and the Two Columns layout for the problem/solution slide." Naming layouts explicitly gives the model a precise visual target rather than a general direction.
+</Tip>
+
+<Tip>
+Let the section number navigation (`01. INTRODUCTION`, `02. FINDINGS`, etc.) drive your deck structure. Plan your chapter labels before generating slides so the top-left navigation remains consistent across the full presentation.
+</Tip>
+
+<Tip>
+Resist the urge to fill empty space. The luxury feel this style creates depends entirely on large areas of deliberate negative space — if a slide feels "too empty," that is almost always the correct version.
+</Tip>
+
+## Best For
+
+- **Design portfolio decks** where visual restraint signals professional maturity
+- **Academic and research presentations** that benefit from structured, chapter-driven layouts
+- **Company overview and investor materials** requiring a premium, architectural aesthetic
+- **Process documentation and case studies** that use the Arrow Steps or Formula layouts
+- **Data-heavy reports** where the Text + Data Emphasis and Chart layouts keep numbers readable

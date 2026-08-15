@@ -1,0 +1,107 @@
+{
+  "projectType": "general",
+  "projectName": "Kael",
+  "projectDescription": "A curated library of field-tested prompt templates for generating stunning, design-forward presentation slides with NotebookLM and Kael.im.",
+  "theme": "willow",
+  "primaryColor": "#040404",
+  "lightColor": "#04c4fc",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "Using Prompts",
+            "pages": [
+              "using-prompts/overview",
+              "using-prompts/customization",
+              "using-prompts/tips"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Prompt Library",
+        "groups": [
+          {
+            "group": "Editorial & Business",
+            "pages": [
+              "prompts/modern-newspaper",
+              "prompts/sharp-edged-minimalism",
+              "prompts/yellow-black-editorial",
+              "prompts/black-orange-creative",
+              "prompts/seminar-minimal"
+            ]
+          },
+          {
+            "group": "Pop & Youth",
+            "pages": [
+              "prompts/manga-style",
+              "prompts/magazine-style",
+              "prompts/pink-street-style",
+              "prompts/digital-neo-pop"
+            ]
+          },
+          {
+            "group": "Artistic & Avant-Garde",
+            "pages": [
+              "prompts/deformed-flat-persona",
+              "prompts/royal-blue-red-watercolor",
+              "prompts/classic-pop-sculpture",
+              "prompts/tech-art-neon",
+              "prompts/neo-retro-dev-deck",
+              "prompts/anti-gravity-artifact"
+            ]
+          },
+          {
+            "group": "Premium & High-Energy",
+            "pages": [
+              "prompts/studio-mockup-premium",
+              "prompts/sports-athletic-energy",
+              "prompts/mincho-handwritten"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Curated collection of 15+ design-forward slide prompt templates",
+    "Covers diverse visual styles: editorial, pop, artistic, premium, and athletic",
+    "Sourced from real creators: designers, researchers, and power users",
+    "Compatible with NotebookLM and Kael.im slide generation",
+    "Each prompt includes detailed design specs: color palettes, typography, layout rules",
+    "Prompts support multilingual output (adapts to user-specified language)",
+    "Covers cover slides, data slides, timelines, flow diagrams, and more",
+    "Style categories span editorial, manga, minimalism, neo-retro, vaporwave, and anti-gravity"
+  ],
+  "publicApiSurface": [
+    "Modern Newspaper prompt template",
+    "Sharp-Edged Minimalism prompt template",
+    "Yellow × Black Editorial prompt template",
+    "Black × Orange Creative Agency prompt template",
+    "Seminar Minimal Text prompt template",
+    "Manga Style prompt template",
+    "Magazine Style prompt template",
+    "Pink Street-Style prompt template",
+    "Digital / Neo / Pop prompt template",
+    "Deformed Flat Persona prompt template",
+    "Royal Blue & Red Watercolor prompt template",
+    "Classic / Pop (Sculpture × Vaporwave) prompt template",
+    "Tech / Art / Neon prompt template",
+    "Neo-Retro Dev Deck prompt template",
+    "Anti-Gravity / Artifact Deck prompt template",
+    "Studio / Mockup / Premium prompt template",
+    "Sports / Athletic / Energy prompt template",
+    "Mincho Font + Handwritten Mix prompt template"
+  ]
+}
